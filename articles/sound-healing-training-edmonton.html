@@ -96,20 +96,9 @@ a{color:var(--accent)}
 <p>Low skill, high sensitivity. That's the approach. The instruments are accessible. The depth comes from how you listen.</p>
 <img src="images/sound-healing-training-edmonton-5.jpg" alt="Gongs, crystal and Tibetan bowls, drums, flutes and chimes ready for a training session" style="width:100%;border-radius:14px;margin:6px 0 22px;" loading="lazy">
 <h2>Ready to Explore?</h2>
-<p>Small groups, intimate setting, all instruments provided. The next round of Sound Foundations is being planned now — join the waitlist and you'll be the first to hear the dates.</p>
-<form id="waitlist" style="display:flex;flex-direction:column;gap:8px;background:rgba(243,235,221,.05);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 22px;">
-<input name="name" required placeholder="Your name" style="padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0b111c;color:var(--ink);font:16px Mulish,sans-serif">
-<input name="email" type="email" required placeholder="Your email" style="padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0b111c;color:var(--ink);font:16px Mulish,sans-serif">
-<input name="interest" placeholder="What draws you to sound healing? (optional)" style="padding:11px 12px;border-radius:9px;border:1px solid var(--line);background:#0b111c;color:var(--ink);font:16px Mulish,sans-serif">
-<button style="align-self:flex-start;background:var(--accent);color:#0e1522;border:0;border-radius:999px;padding:10px 20px;font:700 15px Mulish,sans-serif;cursor:pointer">Join the training waitlist</button>
-<div id="wl-ok" style="display:none;color:var(--accent)">🙏 You're on the list — Marcus will be in touch with the next dates.</div>
-</form>
-<script>
-document.getElementById('waitlist').addEventListener('submit',async function(e){e.preventDefault();var f=e.target,b=f.querySelector('button');b.disabled=true;b.textContent='…';
-try{await fetch('https://formsubmit.co/ajax/68bf44fd6c680760a90740f0fc752510',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({_subject:'🎓 Training waitlist — '+f.name.value,_template:'table',_captcha:'false',_replyto:f.email.value,name:f.name.value,email:f.email.value,interest:f.interest.value})});}catch(x){}
-f.querySelectorAll('input,button').forEach(function(x){x.style.display='none'});document.getElementById('wl-ok').style.display='block';});
-</script>
-<p>You can also <a href="https://events.earthharmonysoundwellness.com/?volunteer">shadow at a live session</a> through our Team Service Exchange — one of the best ways to learn.</p>
+<p>Small groups, intimate setting, all instruments provided. Training dates are being set now. Tell me what you'd love to learn and which format fits your life, and you'll be the first to hear the dates.</p>
+<div id="waitlist" style="display:flex;flex-direction:column;gap:10px;align-items:stretch;max-width:360px;margin:0 auto 22px;"><a href="https://events.earthharmonysoundwellness.com/training/" data-gc="Article · training survey" style="display:block;text-align:center;padding:14px 26px;border-radius:999px;background:var(--accent);color:var(--bg);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;">Join the training waitlist →</a><a href="../files/Marcus-Fung-CV.pdf" target="_blank" rel="noopener" data-gc="Article · CV" style="display:block;text-align:center;padding:13px 26px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;">See Marcus's CV →</a></div>
+<p>Want to learn by shadowing? It starts with coming to sessions. Once you've attended at least three, you can join our <a href="https://events.earthharmonysoundwellness.com/?volunteer">Team Service Exchange</a>: volunteer at live sessions and shadow from there. One of the best ways to learn.</p>
 <p>For questions or to learn more about my sound healing training pathway, reach out at <a href="mailto:earthharmonysoundhealing@gmail.com?subject=Sound Healing Training">earthharmonysoundhealing@gmail.com</a>.</p>
 <p>— Marcus<br>Earth Harmony Sound &amp; Wellness | Edmonton, Alberta</p>
 
