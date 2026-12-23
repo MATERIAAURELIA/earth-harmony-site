@@ -1116,14 +1116,28 @@ window.EH_REVIEWS = [
 
   <style id="wisdom-card-month">
     #wisdom-deck .wk-flex{display:flex;align-items:center;justify-content:center;gap:clamp(30px,5vw,72px)}
-    #wisdom-deck .wk-card{display:block;width:clamp(260px,30vw,340px);height:auto;flex:0 0 auto;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(210,164,78,.25)}
+    #wisdom-deck .wk-flip{perspective:1400px;cursor:pointer;width:clamp(250px,27vw,310px);flex:0 0 auto;animation:cardbreathe 7s ease-in-out infinite}
+    @keyframes cardbreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+    #wisdom-deck .wk-inner{position:relative;width:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+    #wisdom-deck .wk-flip.flipped .wk-inner{transform:rotateY(180deg)}
+    #wisdom-deck .wk-face{display:block;width:100%;height:auto;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(210,164,78,.25)}
+    #wisdom-deck .wk-front{position:absolute;inset:0;transform:rotateY(180deg)}
+    #wisdom-deck .wk-hint{text-align:center;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:18px;opacity:.85;transition:opacity .6s}
     #wisdom-deck .wk-side{max-width:430px;text-align:left}
-    @media (max-width:760px){#wisdom-deck .wk-flex{flex-direction:column}#wisdom-deck .wk-card{width:min(78vw,340px)}#wisdom-deck .wk-side{text-align:center}}
+    @media (max-width:760px){#wisdom-deck .wk-flex{flex-direction:column}#wisdom-deck .wk-flip{width:min(72vw,310px)}#wisdom-deck .wk-side{text-align:center}}
   </style>
   <section id="wisdom-deck" style="position: relative; padding: clamp(70px, 9vw, 120px) clamp(20px, 5vw, 64px); background: var(--bg-2);">
     <div data-reveal="" style="max-width: 980px; margin: 0 auto; opacity: 0; transform: translateY(22px); transition: opacity 1s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);">
       <div class="wk-flex">
-        <img class="wk-card" src="images/uploads/card-reverence-odonohue-2.jpg" width="884" height="1250" loading="lazy" alt="What we discover depends largely on our approach. When we approach things with great reverence, great things approach us. John O'Donohue">
+        <div>
+          <div class="wk-flip" onclick="this.classList.toggle('flipped');this.nextElementSibling.style.opacity=this.classList.contains('flipped')?'0':'.85';if(this.classList.contains('flipped')&&window.goatcounter&&goatcounter.count)goatcounter.count({path:'click:wisdom-card-reveal',title:'Wisdom card reveal',event:true})" role="button" aria-label="Reveal the wisdom card" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+            <div class="wk-inner">
+              <img class="wk-face wk-back" src="images/uploads/card-back-trim.jpg" alt="Earth Harmony wisdom card, face down">
+              <img class="wk-face wk-front" src="images/uploads/card-new-eyes-trim.jpg" alt="New Eyes: When you change the way you look at things, the things you look at change. Wayne Dyer">
+            </div>
+          </div>
+          <div class="wk-hint">Tap to reveal</div>
+        </div>
         <div class="wk-side">
           <div style="font-size: 13.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px;">◦ &nbsp;Words of wisdom</div>
           <h2 style="font-family: Marcellus, serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; margin: 0 0 16px; text-wrap: balance;">Something to carry with&nbsp;you</h2>
